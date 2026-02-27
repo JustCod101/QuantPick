@@ -1,0 +1,26 @@
+{
+  "name": "quant-pick-backend",
+  "version": "1.0.0",
+  "description": "QuantPick Backend API",
+  "main": "app/main.py",
+  "scripts": {
+    "start": "python -m flask run",
+    "dev": "flask run --debug",
+    "test": "pytest"
+  },
+  "dependencies": {
+    "flask": "^3.0.0",
+    "flask-cors": "^4.0.0",
+    "flask-jwt-extended": "^4.6.0",
+    "pandas": "^2.1.0",
+    "numpy": "^1.24.0",
+    "akshare": "^1.13.0",
+    "sqlalchemy": "^2.0.0",
+    "flask-sqlalchemy": "^3.1.0",
+    "apscheduler": "^3.10.0",
+    "python-dotenv": "^1.0.0"
+  },
+  "devDependencies": {
+    "pytest": "^7.4.0"
+  }
+}

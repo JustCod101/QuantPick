@@ -1,0 +1,33 @@
+# QuantPick Docker配置
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./backend:/app
+      - backend-data:/app/data
+    environment:
+      - FLASK_ENV=development
+      - SECRET_KEY=quant-pick-secret-key
+      - JWT_SECRET_KEY=jwt-secret-key
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./quant-pick
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    volumes:
+      - ./quant-pick/dist:/usr/share/nginx/html:ro
+    restart: unless-stopped
+
+volumes:
+  backend-data:

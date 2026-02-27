@@ -1,0 +1,172 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+  }
+
+  .dark {
+    --background: 0 0% 7%;
+    --foreground: 0 0% 88%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-[#2D2D2D];
+  }
+
+  body {
+    @apply bg-[#121212] text-[#E0E0E0];
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #1E1E1E;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #3D3D3D;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #4D4D4D;
+  }
+
+  /* A股涨跌颜色 */
+  .stock-up {
+    color: #F63538 !important;
+  }
+
+  .stock-down {
+    color: #30CC5A !important;
+  }
+
+  .stock-up-bg {
+    background-color: rgba(246, 53, 56, 0.1);
+  }
+
+  .stock-down-bg {
+    background-color: rgba(48, 204, 90, 0.1);
+  }
+
+  /* 输入框样式 */
+  input, select, textarea {
+    @apply bg-[#252525] border border-[#2D2D2D] rounded-lg;
+    @apply text-white placeholder-gray-500;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    @apply outline-none border-[#2962FF];
+  }
+
+  /* 表格样式 */
+  table {
+    @apply w-full border-collapse;
+  }
+
+  th {
+    @apply text-left text-xs font-medium text-gray-400 uppercase tracking-wider;
+    @apply px-4 py-3 bg-[#252525];
+  }
+
+  td {
+    @apply px-4 py-3 text-sm;
+  }
+
+  tr {
+    @apply border-b border-[#2D2D2D];
+  }
+
+  tbody tr:hover {
+    @apply bg-[#252525];
+  }
+
+  /* 按钮样式 */
+  button {
+    @apply transition-all duration-200;
+  }
+
+  button:disabled {
+    @apply opacity-50 cursor-not-allowed;
+  }
+
+  /* 链接样式 */
+  a {
+    @apply text-[#2962FF] hover:text-[#1976D2] transition-colors;
+  }
+}
+
+/* 动画 */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* 数字字体 */
+.font-mono {
+  font-family: 'JetBrains Mono', 'Consolas', 'Monaco', monospace;
+}
+
+/* 卡片组件 */
+.card {
+  @apply bg-[#1E1E1E] rounded-xl border border-[#2D2D2D] p-4;
+}
+
+.card-hover {
+  @apply transition-all duration-200 hover:border-[#3D3D3D] hover:shadow-lg;
+}
+
+/* 徽章 */
+.badge {
+  @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+}
+
+.badge-blue {
+  @apply bg-[#2962FF]/10 text-[#2962FF];
+}
+
+.badge-green {
+  @apply bg-[#30CC5A]/10 text-[#30CC5A];
+}
+
+.badge-red {
+  @apply bg-[#F63538]/10 text-[#F63538];
+}
